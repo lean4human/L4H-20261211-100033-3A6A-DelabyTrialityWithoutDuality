@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-100033-3A6A-DelabyTrialityWithoutDuality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 10$ and each choice $G\\in\\{S_n,A_n\\}$, there exists a rank-three incidence geometry $\\Gamma=(X,\\star,t)$ that is flag-transitive, residually connected and thin, admits a triality and has no duality, and whose group of type-preserving automorphisms satisfies $\\operatorname{Aut}(\\Gamma)\\cong G$.",
+          "title": "Delaby’s triality conjecture for symmetric and alternating groups",
+          "value": "The conjecture asks whether every symmetric group and every alternating group from degree ten onward occurs as the full type-preserving automorphism group of a rank-three thin, flag-transitive and residually connected incidence geometry with triality and without duality."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 10$ 和每个 $G\\in\\{S_n,A_n\\}$，都存在一个秩为三的关联几何 $\\Gamma=(X,\\star,t)$，它是旗传递、剩余连通且薄的，存在三重性且不存在对偶性，并且其保型自同构群满足 $\\operatorname{Aut}(\\Gamma)\\cong G$。",
+          "title": "德拉比关于对称群和交错群的三重性猜想",
+          "value": "猜想要求判定次数至少为十的每个对称群和交错群能否成为一个秩三关联几何的完整保型自同构群，其中几何薄、旗传递、剩余连通，并且有三重性而无对偶性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rémi Delaby"
+        ],
+        "locator": "Conjecture Seven dot One on printed page twenty-four. See the opening of Section Seven for the rank-three setting and Section Two for the definitions.",
+        "path": "README.md",
+        "prior_credit": "Rémi Delaby posed the conjecture, proved the two infinite families in Sections Five and Six, and reported Magma checks for the initial degrees in Section Seven.",
+        "revision": "3a9604ebec8d8ca1f18482de190fe62476a8380c",
+        "sha256": "7b6436686d909f98b29c9ccf51d4174f6900e73242c0637071b9128f7621359c"
+      },
+      "state": "preparing",
+      "target_digest": "cbfe418c27153b39f197b314efb71c60bb18ec0a28725a890dbfeedbb6d7750e"
+    }
+  }
 }

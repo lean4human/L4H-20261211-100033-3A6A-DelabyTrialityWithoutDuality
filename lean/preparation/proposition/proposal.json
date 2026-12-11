@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 10$ and each choice $G\\in\\{S_n,A_n\\}$, there exists a rank-three incidence geometry $\\Gamma=(X,\\star,t)$",
+      "id": "degree-and-group-choice",
+      "lean_fragment": "  ∀ n : ℕ, 10 ≤ n → ∀ useAlternating : Bool,\n    ∃ (X : Type) (typeOf : X → Fin 3) (incident : X → X → Prop)\n      (aut : Subgroup (Equiv.Perm X)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the rank-three setting, the type map $t:X\\to I$ takes values in a three-element set $I$, and $X$ is nonempty. The incidence relation $\\star$ is reflexive and symmetric, and distinct incident elements have different types.",
+      "id": "incidence-system",
+      "lean_fragment": "    ∃ (X : Type) (typeOf : X → Fin 3) (incident : X → X → Prop)\n      (aut : Subgroup (Equiv.Perm X)),\n      let isFlag : Set X → Prop := fun F =>\n        ∀ x y : X, x ∈ F → y ∈ F → x ≠ y → incident x y\n      let hasType : Set X → Fin 3 → Prop := fun F i =>\n        ∃ x : X, x ∈ F ∧ typeOf x = i\n      let isChamber : Set X → Prop := fun C =>\n        isFlag C ∧ ∀ i : Fin 3, hasType C i\n      let inResidue : Set X → X → Prop := fun F x =>\n        x ∉ F ∧ ∀ y : X, y ∈ F → incident x y\n      let preservesIncidence : Equiv.Perm X → Prop := fun e =>\n        ∀ x y : X, incident (e x) (e y) ↔ incident x y\n      let hasCorrelation : Equiv.Perm (Fin 3) → Prop := fun p =>\n        ∃ e : Equiv.Perm X, preservesIncidence e ∧\n          ∀ x : X, typeOf (e x) = p (typeOf x)\n      Nonempty X ∧\n        (∀ x : X, incident x x) ∧\n        (∀ x y : X, incident x y → incident y x) ∧\n        (∀ x y : X, incident x y → x ≠ y → typeOf x ≠ typeOf y) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A flag is a pairwise incident subset $F\\subseteq X$, and a chamber is a flag of type set $I$. In an incidence geometry every maximal flag is a chamber, or equivalently here every flag is contained in a chamber.",
+      "id": "flags-and-chambers",
+      "lean_fragment": "      let isFlag : Set X → Prop := fun F =>\n        ∀ x y : X, x ∈ F → y ∈ F → x ≠ y → incident x y\n      let hasType : Set X → Fin 3 → Prop := fun F i =>\n        ∃ x : X, x ∈ F ∧ typeOf x = i\n      let isChamber : Set X → Prop := fun C =>\n        isFlag C ∧ ∀ i : Fin 3, hasType C i\n      let inResidue : Set X → X → Prop := fun F x =>\n        x ∉ F ∧ ∀ y : X, y ∈ F → incident x y\n      let preservesIncidence : Equiv.Perm X → Prop := fun e =>\n        ∀ x y : X, incident (e x) (e y) ↔ incident x y\n      let hasCorrelation : Equiv.Perm (Fin 3) → Prop := fun p =>\n        ∃ e : Equiv.Perm X, preservesIncidence e ∧\n          ∀ x : X, typeOf (e x) = p (typeOf x)\n      Nonempty X ∧\n        (∀ x : X, incident x x) ∧\n        (∀ x y : X, incident x y → incident y x) ∧\n        (∀ x y : X, incident x y → x ≠ y → typeOf x ≠ typeOf y) ∧\n        (∀ F : Set X, isFlag F → ∃ C : Set X, isChamber C ∧ F ⊆ C) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The group $\\operatorname{Aut}(\\Gamma)$ consists of all correlations fixing each type.",
+      "id": "full-type-preserving-automorphisms",
+      "lean_fragment": "        (∀ e : Equiv.Perm X,\n          e ∈ aut ↔ preservesIncidence e ∧ ∀ x : X, typeOf (e x) = typeOf x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Flag transitivity means this group acts transitively on chambers.",
+      "id": "flag-transitivity",
+      "lean_fragment": "        (∀ C D : Set X, isChamber C → isChamber D →\n          ∃ e : Equiv.Perm X, e ∈ aut ∧ (fun x : X => e x) '' C = D) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The residue of $F$ consists of the elements of $X\\setminus F$ incident with every element of $F$, with induced incidence and type set $I\\setminus t(F)$. Residual connectedness requires the incidence graph of every residue of rank at least two to be connected, including the residue of the empty flag. Graph edges join distinct incident elements.",
+      "id": "residual-connectedness",
+      "lean_fragment": "        (∀ F : Set X, isFlag F →\n          (∃ i j : Fin 3, i ≠ j ∧ ¬ hasType F i ∧ ¬ hasType F j) →\n          ∀ x y : X, inResidue F x → inResidue F y →\n            Relation.ReflTransGen\n              (fun u v : X => inResidue F u ∧ inResidue F v ∧ u ≠ v ∧ incident u v)\n              x y) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thinness requires each flag of type $I\\setminus\\{i\\}$, for any $i\\in I$, to be contained in exactly two chambers.",
+      "id": "thinness",
+      "lean_fragment": "        (∀ F : Set X, isFlag F →\n          (∃ i : Fin 3, ∀ j : Fin 3, hasType F j ↔ j ≠ i) →\n          ∃ C D : Set X,\n            isChamber C ∧ isChamber D ∧ F ⊆ C ∧ F ⊆ D ∧ C ≠ D ∧\n              ∀ E : Set X, isChamber E → F ⊆ E → E = C ∨ E = D) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A correlation is a bijection of $X$ preserving incidence in both directions and inducing a permutation of $I$. A triality induces a single three-cycle on $I$, and a duality induces a single transposition on $I$. These conditions refer to the induced type permutation.",
+      "id": "correlation-and-triality",
+      "lean_fragment": "      let preservesIncidence : Equiv.Perm X → Prop := fun e =>\n        ∀ x y : X, incident (e x) (e y) ↔ incident x y\n      let hasCorrelation : Equiv.Perm (Fin 3) → Prop := fun p =>\n        ∃ e : Equiv.Perm X, preservesIncidence e ∧\n          ∀ x : X, typeOf (e x) = p (typeOf x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admits a triality and has no duality",
+      "id": "existence-of-triality",
+      "lean_fragment": "        (∃ p : Equiv.Perm (Fin 3), (∀ i : Fin 3, p i ≠ i) ∧ hasCorrelation p) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admits a triality and has no duality",
+      "id": "absence-of-dualities",
+      "lean_fragment": "        (∀ i j : Fin 3, i ≠ j → ¬ hasCorrelation (Equiv.swap i j)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose group of type-preserving automorphisms satisfies $\\operatorname{Aut}(\\Gamma)\\cong G$.",
+      "id": "automorphism-group-isomorphism",
+      "lean_fragment": "        (if useAlternating = true then\n          Nonempty (aut ≃* alternatingGroup (Fin n))\n        else\n          Nonempty (aut ≃* Equiv.Perm (Fin n)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a9604ebec8d8ca1f18482de190fe62476a8380c",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition gives a single existence statement for both group families in rank three. It makes the incidence axioms, chamber extension, exact thinness, connectivity of every relevant residue, chamber transitivity and the induced type actions explicit. A proof would establish the complete existence claim in Conjecture Seven dot One.",
+      "credit": "Rémi Delaby posed Conjecture Seven dot One in the first version of Geometries admitting trialities for the symmetric and alternating groups in July 2026. The author proved special infinite families in Sections Five and Six and reported finite Magma checks in Section Seven. The separate conjecture on three-arm permutation groups is a different mathematical claim.",
+      "motivation": "Delaby studies highly symmetric incidence geometries in which the three kinds of elements are cyclically exchanged by a correlation, although no correlation interchanges just two kinds. The conjecture asks whether these structures exist for every degree from ten onward with each of the two classical permutation groups as their full type-preserving automorphism group.",
+      "statement": "For every integer $n\\ge 10$ and each choice $G\\in\\{S_n,A_n\\}$, there exists a rank-three incidence geometry $\\Gamma=(X,\\star,t)$ that is flag-transitive, residually connected and thin, admits a triality and has no duality, and whose group of type-preserving automorphisms satisfies $\\operatorname{Aut}(\\Gamma)\\cong G$.",
+      "title": "Delaby’s triality conjecture for symmetric and alternating groups"
+    },
+    "zh": {
+      "contribution": "登记命题统一表达秩三情形下两族群的存在性问题，明确包括关联公理、旗扩张为室、薄性、所有相关秩的剩余连通性、室传递性及相关所诱导的类型置换。证明该命题将完整解决猜想七点一。",
+      "credit": "Rémi Delaby 在二零二六年七月的首个预印本中提出猜想七点一，在第五节和第六节证明了特定无穷族，在第七节报告了有限次数的 Magma 检查。三臂树置换群分类是同篇论文另行提出的猜想七点二。",
+      "motivation": "德拉比研究具有高度对称性的关联几何，其中三种元素类型可由一个相关循环交换，却不存在仅交换两种类型的相关。猜想要求从次数十开始，每个对称群和每个交错群都可实现为这种几何的完整保型自同构群。",
+      "statement": "对每个整数 $n\\ge 10$ 和每个 $G\\in\\{S_n,A_n\\}$，都存在一个秩为三的关联几何 $\\Gamma=(X,\\star,t)$，它是旗传递、剩余连通且薄的，存在三重性且不存在对偶性，并且其保型自同构群满足 $\\operatorname{Aut}(\\Gamma)\\cong G$。",
+      "title": "德拉比关于对称群和交错群的三重性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-100033-3A6A-DelabyTrialityWithoutDuality",
+  "review_scope": {
+    "boundary_cases": "The lower endpoint ten and both group choices are retained. Empty and singleton flags are included in the residue connectivity requirement, panels have exactly two containing chambers, and all distinct pairs of types occur in the prohibition of dualities.",
+    "correspondence": {
+      "conclusion": "The geometry must admit a three-cycle on types lifted by a correlation, admit no lift of any type transposition, and have its full type-preserving automorphism group isomorphic to the specified group.",
+      "correspondence": "The universal Boolean choice and existential incidence system encode the complete conjecture. Three types ensure that flag extension, missing-type residue rank, exact panel type, fixed-point-free type permutation and forbidden swaps match the original definitions. The biconditional defining the automorphism subgroup ensures fullness.",
+      "definitions": "Section Two on printed pages two and three supplies the incidence axioms, flag and chamber definitions, maximal-flag condition, residue and its rank, residual connectedness, thinness, correlations, triality, duality and automorphisms. The target expands these local definitions before imposing the existence obligations.",
+      "hypotheses": "Every degree from ten onward and both group choices are universally quantified. A geometry witness must satisfy all the listed incidence, symmetry, transitivity, thinness and connectedness requirements simultaneously. Neither parity nor a particular labelled graph family is imposed.",
+      "reviewer": "site-review-bTG-FdxQUBW6qUxEZJiy0Pan3-nYdcGElrsCVOhi5_Y",
+      "scope": "The registered statement is the rank-three existence conjecture. The related, separately numbered Conjecture Seven dot Two classifies the groups generated by three particular colour involutions. Its written solution and finite certificates concern that distinct classification.",
+      "source_statement": "Conjecture Seven dot One on printed page twenty-four asks for a flag-transitive, residually connected, thin geometry with trialities, without dualities, and with the indicated full automorphism group for every degree at least ten and each choice of symmetric or alternating group. Page twenty-three fixes the rank-three context."
+    },
+    "dependencies": "The frozen target imports only Mathlib and defines the complete proposition directly with predicates on sets and ordinary permutation groups. The fixed paper and Trureturing dossier contain results for special families or the separately numbered three-arm classification. None is a complete solution of the registered existence statement.",
+    "domains": "Degrees are natural numbers with an inclusive lower bound of ten, equivalent to the source integer range. All element witnesses can be represented in a small type because the specified automorphism group is finite and transitive on finite chambers, and every element belongs to a chamber. Types range over a fixed three-element set, and flags range over all subsets.",
+    "nonvacuity": "The empty flag must extend to a chamber, every chamber has all three types, every singleton extends to a chamber, and each panel of a chamber is subject to thinness. The type map is thus surjective and both the positive triality and negative duality conditions have their intended meaning. The conjecture itself remains an existence obligation.",
+    "preparer": "site-publication-3a9604ebec8d8ca1f18482de190fe62476a8380c",
+    "reviewer": "site-review-bTG-FdxQUBW6qUxEZJiy0Pan3-nYdcGElrsCVOhi5_Y",
+    "source_sha256": "7b6436686d909f98b29c9ccf51d4174f6900e73242c0637071b9128f7621359c",
+    "target_digest": "cbfe418c27153b39f197b314efb71c60bb18ec0a28725a890dbfeedbb6d7750e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rémi Delaby"
+    ],
+    "locator": "Conjecture Seven dot One on printed page twenty-four. See the opening of Section Seven for the rank-three setting and Section Two for the definitions.",
+    "path": "README.md",
+    "prior_credit": "Rémi Delaby posed the conjecture, proved the two infinite families in Sections Five and Six, and reported Magma checks for the initial degrees in Section Seven.",
+    "revision": "3a9604ebec8d8ca1f18482de190fe62476a8380c",
+    "sha256": "7b6436686d909f98b29c9ccf51d4174f6900e73242c0637071b9128f7621359c"
+  },
+  "source_digest": "7b6436686d909f98b29c9ccf51d4174f6900e73242c0637071b9128f7621359c",
+  "sources": {
+    "README.md": {
+      "sha256": "7b6436686d909f98b29c9ccf51d4174f6900e73242c0637071b9128f7621359c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 10 ≤ n → ∀ useAlternating : Bool,\n    ∃ (X : Type) (typeOf : X → Fin 3) (incident : X → X → Prop)\n      (aut : Subgroup (Equiv.Perm X)),\n      let isFlag : Set X → Prop := fun F =>\n        ∀ x y : X, x ∈ F → y ∈ F → x ≠ y → incident x y\n      let hasType : Set X → Fin 3 → Prop := fun F i =>\n        ∃ x : X, x ∈ F ∧ typeOf x = i\n      let isChamber : Set X → Prop := fun C =>\n        isFlag C ∧ ∀ i : Fin 3, hasType C i\n      let inResidue : Set X → X → Prop := fun F x =>\n        x ∉ F ∧ ∀ y : X, y ∈ F → incident x y\n      let preservesIncidence : Equiv.Perm X → Prop := fun e =>\n        ∀ x y : X, incident (e x) (e y) ↔ incident x y\n      let hasCorrelation : Equiv.Perm (Fin 3) → Prop := fun p =>\n        ∃ e : Equiv.Perm X, preservesIncidence e ∧\n          ∀ x : X, typeOf (e x) = p (typeOf x)\n      Nonempty X ∧\n        (∀ x : X, incident x x) ∧\n        (∀ x y : X, incident x y → incident y x) ∧\n        (∀ x y : X, incident x y → x ≠ y → typeOf x ≠ typeOf y) ∧\n        (∀ F : Set X, isFlag F → ∃ C : Set X, isChamber C ∧ F ⊆ C) ∧\n        (∀ e : Equiv.Perm X,\n          e ∈ aut ↔ preservesIncidence e ∧ ∀ x : X, typeOf (e x) = typeOf x) ∧\n        (∀ C D : Set X, isChamber C → isChamber D →\n          ∃ e : Equiv.Perm X, e ∈ aut ∧ (fun x : X => e x) '' C = D) ∧\n        (∀ F : Set X, isFlag F →\n          (∃ i j : Fin 3, i ≠ j ∧ ¬ hasType F i ∧ ¬ hasType F j) →\n          ∀ x y : X, inResidue F x → inResidue F y →\n            Relation.ReflTransGen\n              (fun u v : X => inResidue F u ∧ inResidue F v ∧ u ≠ v ∧ incident u v)\n              x y) ∧\n        (∀ F : Set X, isFlag F →\n          (∃ i : Fin 3, ∀ j : Fin 3, hasType F j ↔ j ≠ i) →\n          ∃ C D : Set X,\n            isChamber C ∧ isChamber D ∧ F ⊆ C ∧ F ⊆ D ∧ C ≠ D ∧\n              ∀ E : Set X, isChamber E → F ⊆ E → E = C ∨ E = D) ∧\n        (∃ p : Equiv.Perm (Fin 3), (∀ i : Fin 3, p i ≠ i) ∧ hasCorrelation p) ∧\n        (∀ i j : Fin 3, i ≠ j → ¬ hasCorrelation (Equiv.swap i j)) ∧\n        (if useAlternating = true then\n          Nonempty (aut ≃* alternatingGroup (Fin n))\n        else\n          Nonempty (aut ≃* Equiv.Perm (Fin n)))\n",
+    "state": "preparing",
+    "target_digest": "cbfe418c27153b39f197b314efb71c60bb18ec0a28725a890dbfeedbb6d7750e"
+  },
+  "target_id": "proposition"
+}
